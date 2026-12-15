@@ -284,10 +284,10 @@ section.block > h2 {
 }
 section.block > p.lead { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
 
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 22px; box-shadow: var(--shadow-sm);
+  padding: 22px; box-shadow: var(--shadow-sm); min-width: 0;
 }
 .card h3 { margin: 0 0 10px; font-size: 16px; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
 .card h3 .num {
@@ -299,7 +299,7 @@ section.block > p.lead { color: var(--muted); font-size: 14.5px; margin: 0 0 20p
 .card li { margin: 5px 0; }
 .card li b { color: var(--ink-2); }
 
-.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); max-width: 100%; }
 .table-wrap .data-table { min-width: 520px; }
 .table-cap { font-size: 12px; color: var(--muted-2); padding: 12px 16px 0; }
 
@@ -347,8 +347,8 @@ section.block > p.lead { color: var(--muted); font-size: 14.5px; margin: 0 0 20p
 .foot-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; margin-top: 8px; }
 
 @media (max-width: 900px) {
-  .calc-grid { grid-template-columns: 1fr; }
-  .grid-2 { grid-template-columns: 1fr; }
+  .calc-grid { grid-template-columns: minmax(0, 1fr); }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
   .head-nav { display: none; }
   .panel { padding: 20px; }
 }
