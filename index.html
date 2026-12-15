@@ -80,11 +80,11 @@
   <div class="wrap">
     <section class="calc-shell" aria-label="연말정산 계산기">
       <div class="tabs" role="tablist" aria-label="계산기 선택">
-        <button class="tab" id="tab-card" role="tab" aria-selected="true" aria-controls="card-calc" tabindex="0">
+        <button class="tab" id="tab-card" role="tab" aria-selected="true" aria-controls="card-calc" tabindex="0" aria-label="신용카드 등 소득공제 계산기">
           <span aria-hidden="true">💳</span> 신용카드 등 소득공제
           <span class="tab-badge">소득공제</span>
         </button>
-        <button class="tab" id="tab-rent" role="tab" aria-selected="false" aria-controls="rent-calc" tabindex="-1">
+        <button class="tab" id="tab-rent" role="tab" aria-selected="false" aria-controls="rent-calc" tabindex="-1" aria-label="월세 세액공제 계산기">
           <span aria-hidden="true">🏠</span> 월세 세액공제
           <span class="tab-badge">세액공제</span>
         </button>
@@ -175,7 +175,7 @@
               <div class="r-item">최저사용금액 (총급여 25%)<b id="ccThreshold">0원</b></div>
               <div class="r-item">공제대상 사용액<b id="ccOver">0원</b></div>
               <div class="r-item">한도 적용 전 공제액<b id="ccBase">0원</b></div>
-              <div class="r-item">적용 한도 (기본+추가)<b id="ccLimit">0원</b></div>
+              <div class="r-item">적용 한도 (기본한도+추가)<b id="ccLimit">0원</b></div>
             </div>
 
             <div class="bar">

@@ -117,7 +117,7 @@
     $('ccThreshold').textContent = wonUnit(r.threshold);
     $('ccOver').textContent = wonUnit(r.overThreshold);
     $('ccBase').textContent = wonUnit(r.base);
-    $('ccLimit').textContent = wonUnit(r.capped + r.extra);
+    $('ccLimit').textContent = wonUnit(r.baseLimit) + (r.extra > 0 ? ' +' + manwon(r.extra) : '');
 
     var sub = $('ccSub');
     if (r.totalUsage === 0) {
