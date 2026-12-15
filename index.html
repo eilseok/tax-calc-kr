@@ -29,7 +29,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/styles.css?v=20261215f">
+<link rel="stylesheet" href="assets/styles.css?v=20261215g">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -192,6 +192,16 @@
             </table>
 
             <div class="callout" id="ccCallout"></div>
+
+            <div class="share-row">
+              <button type="button" class="share-btn share-btn--primary" id="ccShareBtn" data-share="card">
+                <span aria-hidden="true">📤</span> 결과 공유하기
+              </button>
+              <button type="button" class="share-btn" id="ccCopyBtn" data-copy="card">
+                <span aria-hidden="true">📋</span> 결과 요약 복사하기
+              </button>
+              <p class="share-status" id="ccShareStatus" role="status" aria-live="polite"></p>
+            </div>
           </div>
         </div>
 
@@ -285,6 +295,16 @@
             </div>
 
             <div class="callout" id="rtCallout"></div>
+
+            <div class="share-row">
+              <button type="button" class="share-btn share-btn--primary" id="rtShareBtn" data-share="rent">
+                <span aria-hidden="true">📤</span> 결과 공유하기
+              </button>
+              <button type="button" class="share-btn" id="rtCopyBtn" data-copy="rent">
+                <span aria-hidden="true">📋</span> 결과 요약 복사하기
+              </button>
+              <p class="share-status" id="rtShareStatus" role="status" aria-live="polite"></p>
+            </div>
           </div>
         </div>
 
@@ -398,6 +418,14 @@
         <div class="a">2026년 귀속부터 기본한도 가산은 자녀등 1명당 50만원(총급여 7,000만원 초과 시 25만원)으로, 최대 2명분(100만원·50만원)까지입니다. 그래서 3명 이상도 2명과 같은 한도(400만원·300만원)가 적용됩니다.</div>
       </details>
       <details>
+        <summary>체크카드 공제율은 신용카드보다 얼마나 유리한가요?</summary>
+        <div class="a">신용카드 공제율은 15%, 체크카드·현금영수증은 30%로 두 배입니다. 다만 총급여의 25%(최저사용금액)는 공제율이 낮은 <b>신용카드부터</b> 채워지므로, 카드를 거의 쓰지 않는 사람은 체크카드로 더 써도 공제액이 크게 늘지 않습니다. 이미 최저사용금액을 넘겼다면 그 다음 결제부터는 체크카드·현금영수증이 신용카드의 두 배 공제됩니다. 계산기에서 결제수단 금액만 바꿔 보면 차이를 바로 확인할 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>월세 세액공제 계산기는 어떻게 쓰나요?</summary>
+        <div class="a">위쪽 <b>월세 세액공제</b> 탭에서 총급여와 연간 월세액을 넣으면 공제율(17%·15%)이 적용된 세액공제액이 바로 나옵니다. 월세 70만 원처럼 월액만 알고 있으면 월세와 개월 수를 넣고 <b>적용</b>을 누르세요. 연 1,000만 원을 넘는 금액은 공제되지 않고, 총급여 8,000만 원을 넘으면 대상이 아닙니다.</div>
+      </details>
+      <details>
         <summary>월세 세액공제와 신용카드 소득공제를 같이 받을 수 있나요?</summary>
         <div class="a">네, 함께 받을 수 있습니다. 다만 월세를 현금영수증이나 카드로 냈다면 그 금액이 신용카드 등 사용액에 잡혀 최저사용금액을 채우는 데 쓰이므로, 두 공제의 합이 단순 합계보다 작아질 수 있습니다.</div>
       </details>
@@ -472,8 +500,8 @@
   </div>
 </footer>
 
-<script src="assets/calc.js?v=20261215f"></script>
-<script src="assets/app.js?v=20261215f"></script>
+<script src="assets/calc.js?v=20261215g"></script>
+<script src="assets/app.js?v=20261215g"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -520,8 +548,28 @@
     },
     {
       "@type": "Question",
+      "name": "체크카드 공제율은 신용카드보다 얼마나 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "신용카드 공제율은 15%, 체크카드·현금영수증은 30%로 두 배입니다. 다만 총급여의 25%(최저사용금액)는 공제율이 낮은 신용카드부터 채워지므로, 이미 최저사용금액을 넘겼다면 그 다음 결제부터는 체크카드·현금영수증이 신용카드의 두 배 공제됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월세 세액공제 계산기는 어떻게 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "월세 세액공제 탭에서 총급여와 연간 월세액을 넣으면 공제율(17%·15%)이 적용된 세액공제액이 바로 계산됩니다. 월세 70만 원처럼 월액만 알면 월세와 개월 수를 넣고 적용을 누르면 됩니다. 연 1,000만 원을 넘는 금액은 공제되지 않고, 총급여 8,000만 원을 넘으면 대상이 아닙니다." }
+    },
+    {
+      "@type": "Question",
       "name": "월세 세액공제와 신용카드 소득공제를 함께 받을 수 있나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "함께 받을 수 있습니다. 다만 월세를 카드나 현금영수증으로 냈다면 그 금액이 신용카드 등 사용액에 포함되어 최저사용금액을 채우는 데 쓰일 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월세 세액공제는 세대주만 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "원칙은 무주택 세대의 세대주입니다. 세대주가 주택마련저축·주택임차차입금·장기주택저당차입금·월세 세액공제를 하나도 받지 않았다면 요건을 갖춘 세대원도 받을 수 있습니다. 2026년 1월 1일 지급분부터는 세대주와 주소를 달리하는 배우자도 각자 공제받을 수 있고 부부 합산 한도는 연 1,000만원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과가 실제 환급액과 다른 이유는?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 총급여와 사용액만 반영한 간이 계산입니다. 실제 공제액은 부양가족·의료비·연금계좌·기부금 등 다른 공제 항목, 종합소득금액 요건, 산출세액 한도에 따라 달라집니다. 정확한 금액은 국세청 홈택스의 연말정산 미리보기나 회사 정산 결과로 확인하세요." }
     }
   ]
 }

@@ -81,6 +81,10 @@
 
   var savingsBody = $('ccSavingTable').querySelector('tbody');
   var SAVING_RATES = [0.06, 0.15, 0.24, 0.35, 0.38];
+  var lastCard = null;
+  var lastRent = null;
+  var SITE_URL = 'https://eilseok.github.io/tax-calc-kr/';
+  var SITE_NAME = '2026년 귀속 연말정산 계산기';
 
   function childChecked() {
     var el = document.querySelector('input[name="ccChildren"]:checked');
@@ -114,6 +118,7 @@
     });
 
     $('ccTotal').textContent = won(r.total);
+    lastCard = r;
     $('ccThreshold').textContent = wonUnit(r.threshold);
     $('ccOver').textContent = wonUnit(r.overThreshold);
     $('ccBase').textContent = wonUnit(r.base);
@@ -211,6 +216,7 @@
     var r = TC.rentCredit({ salary: salary, annualRent: rent });
 
     $('rtTotal').textContent = won(r.credit);
+    lastRent = r;
     $('rtRate').textContent = r.eligible ? Math.round(r.rate * 100) + '%' : '-';
     $('rtSubject').textContent = wonUnit(r.subject);
     $('rtExcluded').textContent = wonUnit(r.excluded);
@@ -264,6 +270,126 @@
       el.value = won(Number(btn.getAttribute('data-value')));
       el.dispatchEvent(new Event('input', { bubbles: true }));
     });
+  });
+
+  /* ---------------- 결과 공유·복사 ---------------- */
+  function childLabel(r) {
+    if (r.children >= 2) return '자녀 2명 이상';
+    if (r.children === 1) return '자녀 1명';
+    return '자녀 없음';
+  }
+
+  function cardSummary() {
+    var r = lastCard;
+    if (!r) return '';
+    var lines = ['[' + SITE_NAME + '] 신용카드 등 소득공제'];
+    lines.push('· 총급여 ' + wonUnit(r.salary) + ' · ' + childLabel(r));
+    lines.push('· 연간 카드·현금영수증 사용액 ' + wonUnit(r.totalUsage) + ' (최저사용금액 ' + wonUnit(r.threshold) + ')');
+    if (r.total === 0) {
+      lines.push('· 예상 소득공제 0원 — 사용액이 총급여의 25%를 넘지 않아 공제가 없습니다.');
+    } else {
+      lines.push('· 예상 소득공제 ' + wonUnit(r.total) + (r.extra > 0 ? ' (기본한도 + 추가한도 ' + wonUnit(r.extra) + ' 포함)' : ''));
+      var tax = Math.round(r.total * r.marginalRate);
+      lines.push('· 한계세율 ' + Math.round(r.marginalRate * 100) + '% 추정 → 소득세 약 ' + wonUnit(tax)
+        + ' 절세 (지방소득세 포함 ' + wonUnit(Math.round(tax * 1.1)) + ')');
+    }
+    lines.push('👉 내 공제액 1분 계산: ' + SITE_URL);
+    return lines.join('\n');
+  }
+
+  function rentSummary() {
+    var r = lastRent;
+    if (!r) return '';
+    var lines = ['[' + SITE_NAME + '] 월세 세액공제'];
+    lines.push('· 총급여 ' + wonUnit(r.salary) + ' · 연간 월세 ' + wonUnit(r.annualRent));
+    if (!r.eligible) {
+      lines.push('· 총급여 8,000만원 초과 → 월세 세액공제 대상 아님');
+    } else if (r.credit === 0) {
+      lines.push('· 연간 월세액을 입력하면 세액공제액이 계산됩니다.');
+    } else {
+      lines.push('· 공제율 ' + Math.round(r.rate * 100) + '% → 세액공제 ' + wonUnit(r.credit)
+        + ' (지방소득세 포함 ' + wonUnit(r.total) + ')'
+        + (r.excluded > 0 ? ' · 한도 초과 ' + wonUnit(r.excluded) + ' 제외' : ''));
+      lines.push('· 월 평균 약 ' + wonUnit(Math.floor(r.credit / 12)) + ' 환급');
+    }
+    lines.push('👉 내 월세 공제액 1분 계산: ' + SITE_URL);
+    return lines.join('\n');
+  }
+
+  function summaryOf(kind) {
+    return kind === 'rent' ? rentSummary() : cardSummary();
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy-failed'));
+    });
+  }
+
+  var statusTimers = {};
+  function showStatus(kind, msg) {
+    var el = $(kind === 'rent' ? 'rtShareStatus' : 'ccShareStatus');
+    if (!el) return;
+    el.textContent = msg;
+    clearTimeout(statusTimers[kind]);
+    statusTimers[kind] = setTimeout(function () { el.textContent = ''; }, 6000);
+  }
+
+  function doCopy(kind) {
+    var text = summaryOf(kind);
+    if (!text) return;
+    copyText(text).then(function () {
+      showStatus(kind, '결과 요약을 복사했어요. 카카오톡·블로그·카페에 붙여넣기 하세요.');
+    }, function () {
+      showStatus(kind, '복사가 막혔어요. 화면의 금액을 직접 선택해 복사해 주세요.');
+    });
+  }
+
+  function doShare(kind) {
+    var text = summaryOf(kind);
+    if (!text) return;
+    var title = kind === 'rent' ? '월세 세액공제 계산 결과' : '신용카드 소득공제 계산 결과';
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: SITE_URL }).then(function () {
+        showStatus(kind, '공유 창을 열었어요.');
+      }, function (err) {
+        if (err && err.name === 'AbortError') return; // 사용자가 취소
+        copyText(text).then(function () {
+          showStatus(kind, '공유 기능을 쓸 수 없어 결과 요약을 복사했어요.');
+        }, function () {
+          showStatus(kind, '공유가 막혔어요. 결과 요약 복사하기를 눌러 보세요.');
+        });
+      });
+      return;
+    }
+    copyText(text).then(function () {
+      showStatus(kind, '이 브라우저는 공유 창이 없어 결과 요약을 복사했어요.');
+    }, function () {
+      showStatus(kind, '공유가 막혔어요. 결과 요약 복사하기를 눌러 보세요.');
+    });
+  }
+
+  [['ccShareBtn', 'card'], ['rtShareBtn', 'rent']].forEach(function (p) {
+    var el = $(p[0]);
+    if (el) el.addEventListener('click', function () { doShare(p[1]); });
+  });
+  [['ccCopyBtn', 'card'], ['rtCopyBtn', 'rent']].forEach(function (p) {
+    var el = $(p[0]);
+    if (el) el.addEventListener('click', function () { doCopy(p[1]); });
   });
 
   /* ---------------- 시작 ---------------- */
