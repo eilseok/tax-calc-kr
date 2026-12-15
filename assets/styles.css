@@ -98,10 +98,11 @@ a:hover { text-decoration: underline; }
   letter-spacing: -.025em; font-weight: 800;
 }
 .hero h1 .hi {
-  background: linear-gradient(100deg, #2f5bff, #0fbf8f 85%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--brand-dark);
+  background: linear-gradient(transparent 62%, #d8e4ff 62%, #cfe9e0 100%);
+  padding: 0 2px;
 }
-.hero p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 720px; }
+.hero p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 780px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px;

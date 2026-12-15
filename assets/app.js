@@ -117,7 +117,7 @@
     $('ccThreshold').textContent = wonUnit(r.threshold);
     $('ccOver').textContent = wonUnit(r.overThreshold);
     $('ccBase').textContent = wonUnit(r.base);
-    $('ccLimit').textContent = wonUnit(r.baseLimit) + (r.extra > 0 ? ' +' + manwon(r.extra) : '');
+    $('ccLimit').textContent = wonUnit(r.baseLimit + r.extra);
 
     var sub = $('ccSub');
     if (r.totalUsage === 0) {
@@ -144,8 +144,8 @@
     var active = SAVING_RATES.filter(function (x) { return x <= r.marginalRate + 1e-9; }).pop();
     var rows = '';
     SAVING_RATES.forEach(function (rate) {
-      var s = Math.floor(r.total * rate);
-      var withLocal = Math.floor(s * 1.1);
+      var s = Math.round(r.total * rate);
+      var withLocal = Math.round(s * 1.1);
       rows += '<tr' + (rate === active ? ' data-active="true"' : '') + '>'
         + '<td>' + Math.round(rate * 100) + '%</td>'
         + '<td>' + wonUnit(s) + '</td>'
@@ -164,7 +164,7 @@
       callout.innerHTML = '공제 대상 금액이 없습니다. 결제수단 구성을 확인해 보세요.';
     } else {
       var msg = '한계세율 <strong>' + Math.round(r.marginalRate * 100) + '%</strong>로 추정하면 소득세가 약 <strong>'
-        + wonUnit(Math.floor(r.total * r.marginalRate)) + '</strong> 줄어듭니다.';
+        + wonUnit(Math.round(r.total * r.marginalRate)) + '</strong> 줄어듭니다.';
       if (r.extra > 0) msg += ' 전통시장·대중교통 추가한도 <strong>' + wonUnit(r.extra) + '</strong>이 반영됐습니다.';
       msg += ' 추정 세율은 근로소득공제·기본공제만 반영한 참고값입니다.';
       callout.innerHTML = msg;
