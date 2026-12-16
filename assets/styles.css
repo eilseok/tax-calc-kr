@@ -405,3 +405,25 @@ section.block > p.lead { color: var(--muted); font-size: 14.5px; margin: 0 0 20p
   .result { color: #000; background: #f4f4f4; }
   .share-row { display: none; }
 }
+
+
+/* 상호 유입 배너 (2호 연봉 실수령액 계산기) */
+.cross-banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  background: linear-gradient(120deg, #ffffff, #f2f6ff 62%, #eafaf3);
+  border: 1px solid #d9e2ff; border-radius: 16px; padding: 14px 18px;
+  box-shadow: var(--shadow-sm); margin: 22px 0 0;
+}
+.cross-banner .cb-ico { font-size: 24px; line-height: 1; }
+.cross-banner .cb-txt { flex: 1 1 260px; min-width: 0; }
+.cross-banner .cb-txt b { display: block; font-size: 14px; color: var(--ink); }
+.cross-banner .cb-txt small { color: var(--muted); font-size: 12px; }
+.cross-banner .cb-go {
+  flex: none; font-size: 13px; font-weight: 700; color: #fff; background: var(--brand);
+  border-radius: 10px; padding: 10px 16px; white-space: nowrap;
+}
+.cross-banner .cb-go:hover { background: var(--brand-dark); text-decoration: none; }
+@media (max-width: 560px) {
+  .cross-banner { padding: 13px 14px; }
+  .cross-banner .cb-go { width: 100%; text-align: center; }
+}
